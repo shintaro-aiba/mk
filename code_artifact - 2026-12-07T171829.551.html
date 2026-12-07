@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>顧客・市場理解に基づくマーケティング戦略設計 | 相場 慎太郎</title>
+    <!-- Favicon (PNG / SVG / Apple Touch Icon with cache-busting & dynamic fallback) -->
+    <link id="dynamicFavicon" rel="icon" type="image/png" sizes="64x64" href="https://lh3.googleusercontent.com/d/1cQlG57TkgTccCCZMljLK-LoLjq6URPSG?v=2">
+    <link rel="shortcut icon" type="image/png" href="https://lh3.googleusercontent.com/d/1cQlG57TkgTccCCZMljLK-LoLjq6URPSG?v=2">
+    <link rel="apple-touch-icon" sizes="180x180" href="https://lh3.googleusercontent.com/d/1cQlG57TkgTccCCZMljLK-LoLjq6URPSG?v=2">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Inter"', '"Noto Sans JP"', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#1e293b',
+                            900: '#0f172a',
+                            950: '#090f1d',
+                        },
+                        slate: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                            200: '#e2e8f0',
+                            300: '#cbd5e1',
+                            400: '#94a3b8',
+                            500: '#64748b',
+                            600: '#475569',
+                            700: '#334155',
+                            800: '#1e293b',
+                            900: '#0f172a',
+                        },
+                        offwhite: '#f6f6f3',
+                        softwhite: '#fcfcfa',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html, body {
+            max-width: 100%;
+            overflow-x: clip;
+        }
+        body {
+            font-family: 'Inter', 'Noto Sans JP', sans-serif;
+            color: #090f1d;
+            background-color: #fcfcfa;
+            letter-spacing: 0.02em;
+            -webkit-font-smoothing: antialiased;
+            opacity: 0;
+            transition: opacity 0.15s ease-out;
+            overflow-wrap: break-word;
+            line-break: auto;
+        }
+        body.tw-ready {
+            opacity: 1;
+        }
+        /* スマホ幅では自然な折り返しにし、PC幅（640px以上）でのみ文節のまとまりを保持 */
+        @media (min-width: 640px) {
+            .wbr-keep {
+                display: inline-block;
+            }
+        }
+        /* Smooth scroll reveal */
+        .reveal {
+            opacity: 1;
+            transform: translateY(0);
+            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.is-hidden {
+            opacity: 0;
+            transform: translateY(16px);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+    <noscript>
+        <style>body { opacity: 1 !important; }</style>
+    </noscript>
+</head>
+<body class="selection:bg-navy-900 selection:text-white flex flex-col min-h-screen">
+    <script>
+        // Tailwind CSS適用完了後に即座に表示し、初期読み込み時のスタイル未適用チラつきを防止
+        requestAnimationFrame(() => {
+            document.body.classList.add('tw-ready');
+        });
+        setTimeout(() => {
+            document.body.classList.add('tw-ready');
+        }, 300);
+    </script>
+
+    <!-- Header Navigation (Minimalist & Authoritative) -->
+    <header onclick="handleHeaderTap(event)" class="fixed top-0 left-0 right-0 z-40 bg-[#fcfcfa]/95 backdrop-blur-md border-b border-slate-200/80 transition-all cursor-pointer lg:cursor-default">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 sm:h-20 flex items-center justify-between">
+            <a href="#" onclick="scrollToTopSmooth(event)" class="flex items-center space-x-3 group">
+                <span class="font-bold text-lg sm:text-xl text-navy-950 tracking-tight">
+                    Shintaro Aiba
+                </span>
+            </a>
+            
+            <!-- Desktop Nav -->
+            <nav class="hidden lg:flex items-center space-x-7 text-xs sm:text-[13px] font-semibold text-slate-700 tracking-wide">
+                <a href="#problems" class="hover:text-navy-950 transition-colors py-1">課題と解決策</a>
+                <a href="#services" class="hover:text-navy-950 transition-colors py-1">サービス内容</a>
+                <a href="#cases" class="hover:text-navy-950 transition-colors py-1">実績・事例</a>
+                <a href="#reasons" class="hover:text-navy-950 transition-colors py-1">選ばれる理由</a>
+                <a href="#profile" class="hover:text-navy-950 transition-colors py-1">プロフィール</a>
+                <a href="#faq" class="hover:text-navy-950 transition-colors py-1">FAQ</a>
+                <a href="#contact" class="hover:text-navy-950 transition-colors py-1">お問い合わせ</a>
+            </nav>
+
+            <div class="hidden lg:flex items-center">
+                <button onclick="openModal()" class="inline-flex items-center justify-center px-5 py-2.5 rounded-md text-xs font-semibold text-white bg-navy-900 hover:bg-slate-800 transition-colors tracking-wide">
+                    無料相談はこちら
+                </button>
+            </div>
+
+            <!-- Mobile CTA & Hamburger Button -->
+            <div class="flex items-center gap-2 lg:hidden">
+                <button onclick="openModal()" class="inline-flex items-center justify-center px-3 py-1.5 rounded text-xs font-semibold text-white bg-navy-900 hover:bg-slate-800 transition-colors tracking-wide">
+                    無料相談
+                </button>
+                <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="p-2 text-navy-950 focus:outline-none" aria-label="Toggle Menu">
+                    <i id="menuIcon" class="fa-solid fa-bars text-lg"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-[#fcfcfa] border-b border-slate-200 px-6 pt-3 pb-7 space-y-1 shadow-lg">
+            <a href="#problems" onclick="toggleMobileMenu()" class="block py-3 text-base font-medium text-slate-800 hover:text-navy-950 border-b border-slate-200/70">課題と解決策</a>
+            <a href="#services" onclick="toggleMobileMenu()" class="block py-3 text-base font-medium text-slate-800 hover:text-navy-950 border-b border-slate-200/70">サービス内容</a>
+            <a href="#cases" onclick="toggleMobileMenu()" class="block py-3 text-base font-medium text-slate-800 hover:text-navy-950 border-b border-slate-200/70">実績・事例</a>
+            <a href="#reasons" onclick="toggleMobileMenu()" class="block py-3 text-base font-medium text-slate-800 hover:text-navy-950 border-b border-slate-200/70">選ばれる理由</a>
+            <a href="#profile" onclick="toggleMobileMenu()" class="block py-3 text-base font-medium text-slate-800 hover:text-navy-950 border-b border-slate-200/70">プロフィール</a>
+            <a href="#faq" onclick="toggleMobileMenu()" class="block py-3 text-base font-medium text-slate-800 hover:text-navy-950 border-b border-slate-200/70">FAQ</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="block py-3 text-base font-medium text-slate-800 hover:text-navy-950">お問い合わせ</a>
+            <div class="pt-4">
+                <button onclick="toggleMobileMenu(); openModal();" class="block w-full py-3.5 rounded-md text-sm font-semibold text-white bg-navy-900 text-center">
+                    無料相談・お問い合わせ
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow">
+
+        <!-- 01 Hero Section (Refined Mobile & Desktop Consulting Hero) -->
+        <section id="top" class="relative bg-softwhite pt-24 pb-10 sm:pt-32 sm:pb-14 border-b border-slate-200/80 overflow-hidden">
+            <div class="max-w-5xl mx-auto px-5 sm:px-8 relative z-10">
+                <div class="max-w-4xl">
+                    <div class="inline-flex items-center text-[11px] sm:text-sm font-semibold text-navy-900 tracking-wide mb-4 sm:mb-5 bg-white px-3 sm:px-3.5 py-1.5 rounded-full border border-slate-200/90 shadow-sm max-w-full">
+                        <span class="truncate">相場 慎太郎｜マーケティング戦略パートナー</span>
+                    </div>
+
+                    <h1 class="text-[20px] min-[375px]:text-[22px] min-[410px]:text-[24px] sm:text-5xl lg:text-[52px] font-bold text-navy-950 leading-[1.35] sm:leading-[1.24] tracking-tight mb-4 sm:mb-6">
+                        <span class="whitespace-nowrap">顧客に選ばれるマーケティングを</span><br>戦略から実行まで。
+                    </h1>
+
+                    <div class="space-y-3 text-sm sm:text-[17px] text-slate-800 leading-[1.75] mb-6 sm:mb-7 max-w-3xl pl-3.5 sm:pl-4 border-l-2 border-navy-900/20">
+                        <p class="font-medium text-navy-950">
+                            マーケティング施策を実行しても成果につながらない。自社の強みが伝わらない。何から取り組むべきかわからない。
+                        </p>
+                        <p>
+                            顧客・市場・競合の分析をもとに、顧客に選ばれるマーケティング戦略を設計。デジタルマーケティングの実行・改善まで一貫して支援し、事業の成長につなげます。
+                        </p>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 sm:items-center">
+                        <a href="mailto:shintaro.aiba.3@gmail.com" class="inline-flex items-center justify-center px-7 py-3.5 rounded-md text-sm sm:text-base font-semibold text-white bg-navy-900 hover:bg-slate-800 shadow-sm transition-all w-full sm:w-auto">
+                            メールで問い合わせる
+                        </a>
+                        <a href="#cases" class="inline-flex items-center justify-center px-7 py-3.5 rounded-md text-sm sm:text-base font-semibold text-navy-950 bg-white hover:bg-slate-50 border border-slate-300 shadow-sm transition-all w-full sm:w-auto">
+                            実績を見る
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 02 Solutions Section (Challenges & Solutions) -->
+        <section id="problems" class="py-9 sm:py-14 bg-offwhite border-b border-slate-200/80">
+            <div class="max-w-4xl mx-auto px-5 sm:px-8 reveal">
+                <div class="mb-6 sm:mb-8">
+                    <div class="flex items-center gap-2.5 mb-1.5">
+                        <span class="w-4 h-px bg-navy-900"></span>
+                        <span class="text-xs sm:text-sm font-semibold tracking-[0.2em] text-slate-600 uppercase">SOLUTIONS</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-4xl font-bold text-navy-950 tracking-tight">こんなお悩みありませんか？</h2>
+                </div>
+
+                <div class="space-y-3.5 sm:space-y-4">
+                    <!-- Case 01 -->
+                    <div class="bg-white rounded-lg p-5 sm:p-7 border border-slate-200/90 shadow-sm transition-colors hover:border-slate-300">
+                        <h3 class="text-base sm:text-xl font-bold text-navy-950 leading-[1.55] pb-3 mb-3.5 border-b border-slate-200">
+                            1｜<span class="wbr-keep">広告やSEOに</span><span class="wbr-keep">取り組んでも、</span><span class="wbr-keep">集客や売上に</span><span class="wbr-keep">つながらない</span>
+                        </h3>
+                        <div class="bg-softwhite/70 rounded p-3.5 sm:p-4 border border-slate-100">
+                            <span class="inline-block px-2.5 py-0.5 rounded bg-navy-900 text-white text-xs font-bold tracking-wider mb-2">アプローチ</span>
+                            <h4 class="text-sm sm:text-base font-bold text-navy-900 mb-1.5 leading-[1.55]"><span class="wbr-keep">マーケティング戦略と</span><span class="wbr-keep">施策の全体設計を見直す</span></h4>
+                            <p class="text-sm sm:text-[15px] text-slate-700 leading-[1.75]">顧客・市場・競合の分析を通じて、成果につながらない原因を特定。ターゲットや訴求内容、各施策の役割を整理し、広告、SEO・LLMO、Webサイト・LP改善などに反映します。戦略に基づく施策の実行と改善により、集客から売上までの成果につなげます。</p>
+                        </div>
+                    </div>
+
+                    <!-- Case 02 -->
+                    <div class="bg-white rounded-lg p-5 sm:p-7 border border-slate-200/90 shadow-sm transition-colors hover:border-slate-300">
+                        <h3 class="text-base sm:text-xl font-bold text-navy-950 leading-[1.55] pb-3 mb-3.5 border-b border-slate-200">
+                            2｜<span class="wbr-keep">自社の商品・サービスが、</span><span class="wbr-keep">競合と比較して</span><span class="wbr-keep">選ばれない</span>
+                        </h3>
+                        <div class="bg-softwhite/70 rounded p-3.5 sm:p-4 border border-slate-100">
+                            <span class="inline-block px-2.5 py-0.5 rounded bg-navy-900 text-white text-xs font-bold tracking-wider mb-2">アプローチ</span>
+                            <h4 class="text-sm sm:text-base font-bold text-navy-900 mb-1.5 leading-[1.55]"><span class="wbr-keep">自社ならではの強みと</span><span class="wbr-keep">選ばれる理由を明確にする</span></h4>
+                            <p class="text-sm sm:text-[15px] text-slate-700 leading-[1.75]">顧客ニーズや競合との比較を通じて、自社の商品・サービスが持つ独自の価値を発掘。顧客にとっての魅力や競合との違いを整理し、選ばれる理由が伝わるポジショニング、訴求メッセージを設計します。</p>
+                        </div>
+                    </div>
+
+                    <!-- Case 03 -->
+                    <div class="bg-white rounded-lg p-5 sm:p-7 border border-slate-200/90 shadow-sm transition-colors hover:border-slate-300">
+                        <h3 class="text-base sm:text-xl font-bold text-navy-950 leading-[1.55] pb-3 mb-3.5 border-b border-slate-200">
+                            3｜<span class="wbr-keep">マーケティングの方向性が定まらず、</span><span class="wbr-keep">何から取り組むべきかわからない</span>
+                        </h3>
+                        <div class="bg-softwhite/70 rounded p-3.5 sm:p-4 border border-slate-100">
+                            <span class="inline-block px-2.5 py-0.5 rounded bg-navy-900 text-white text-xs font-bold tracking-wider mb-2">アプローチ</span>
+                            <h4 class="text-sm sm:text-base font-bold text-navy-900 mb-1.5 leading-[1.55]"><span class="wbr-keep">事業課題を整理し、</span><span class="wbr-keep">成果につながる戦略と優先順位を明確にする</span></h4>
+                            <p class="text-sm sm:text-[15px] text-slate-700 leading-[1.75]">事業の現状や市場環境、顧客ニーズ、競合状況を分析し、マーケティング上の課題や成長機会を明確化。目指すべき方向性やターゲット、提供価値を整理し、取り組むべき施策と優先順位を具体化したマーケティング戦略を設計します。</p>
+                        </div>
+                    </div>
+
+                    <!-- Case 04 -->
+                    <div class="bg-white rounded-lg p-5 sm:p-7 border border-slate-200/90 shadow-sm transition-colors hover:border-slate-300">
+                        <h3 class="text-base sm:text-xl font-bold text-navy-950 leading-[1.55] pb-3 mb-3.5 border-b border-slate-200">
+                            4｜<span class="wbr-keep">新商品・新サービスを、</span><span class="wbr-keep">誰にどう売るべきか</span><span class="wbr-keep">わからない</span>
+                        </h3>
+                        <div class="bg-softwhite/70 rounded p-3.5 sm:p-4 border border-slate-100">
+                            <span class="inline-block px-2.5 py-0.5 rounded bg-navy-900 text-white text-xs font-bold tracking-wider mb-2">アプローチ</span>
+                            <h4 class="text-sm sm:text-base font-bold text-navy-900 mb-1.5 leading-[1.55]"><span class="wbr-keep">市場機会を捉え、</span><span class="wbr-keep">事業成長につながる戦略を設計する</span></h4>
+                            <p class="text-sm sm:text-[15px] text-slate-700 leading-[1.75]">市場規模や成長性、競合状況、顧客ニーズを分析し、狙うべき市場やターゲットを明確化。顧客に選ばれるコンセプトや提供価値を設計し、市場投入から認知獲得、集客、販売促進までのマーケティング戦略を策定します。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 03 Services Section (Subgrid Aligned Cards - Edit-proof Row Synchronization) -->
+        <section id="services" class="py-9 sm:py-14 bg-softwhite border-b border-slate-200/80">
+            <div class="max-w-5xl mx-auto px-5 sm:px-8 reveal">
+                <div class="mb-6 sm:mb-8">
+                    <div class="flex items-center gap-2.5 mb-1.5">
+                        <span class="w-4 h-px bg-navy-900"></span>
+                        <span class="text-xs sm:text-sm font-semibold tracking-[0.2em] text-slate-600 uppercase">SERVICES</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-4xl font-bold text-navy-950 tracking-tight mb-2">サービス内容</h2>
+                    <p class="text-sm sm:text-[17px] text-slate-800 leading-[1.75]">
+                        現状課題のヒアリングから戦略設計、施策まで包括的にサポートします。
+                    </p>
+                </div>
+
+                <!-- Subgrid container ensures balanced alignment across the 2 columns -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 lg:grid-rows-[auto_auto_1fr_auto] gap-x-7 gap-y-5 lg:gap-y-0">
+                    <!-- Service 01 -->
+                    <div class="bg-white rounded-lg p-5 sm:p-7 border border-slate-200/90 shadow-sm flex flex-col lg:grid lg:grid-rows-subgrid lg:row-span-4 border-t-[3px] border-t-navy-900">
+                        <div class="text-xs font-bold text-slate-500 tracking-wider mb-1.5">
+                            SERVICE 1
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-bold text-navy-950 mb-3 leading-snug lg:self-start">
+                            マーケティング戦略設計
+                        </h3>
+                        <p class="text-sm sm:text-[15px] text-slate-700 leading-[1.75] sm:leading-[1.7] pb-4">
+                            顧客・市場・競合の分析を通じて、事業の強み、顧客ニーズ、競争環境を把握。誰に、何を、どのような価値として届けるのかを明確にし、顧客に選ばれるマーケティング戦略を設計します。
+                        </p>
+                        <ul class="text-sm text-navy-950 font-medium space-y-2 pt-4 border-t border-slate-200 lg:self-start">
+                            <li class="flex items-start"><span class="text-navy-900 mr-2 font-bold">・</span>市場・競合分析（3C分析・SWOT分析）</li>
+                            <li class="flex items-start"><span class="text-navy-900 mr-2 font-bold">・</span>顧客分析・顧客インサイト分析</li>
+                            <li class="flex items-start"><span class="text-navy-900 mr-2 font-bold">・</span>STP分析（市場細分化・ターゲット選定・ポジショニング）</li>
+                            <li class="flex items-start"><span class="text-navy-900 mr-2 font-bold">・</span>バリュープロポジション設計</li>
+                            <li class="flex items-start"><span class="text-navy-900 mr-2 font-bold">・</span>カスタマージャーニー設計</li>
+                            <li class="flex items-start"><span class="text-navy-900 mr-2 font-bold">・</span>マーケティング戦略・ロードマップ策定</li>
+                            <li class="flex items-start"><span class="text-navy-900 mr-2 font-bold">・</span>KGI・KPI設計</li>
+                        </ul>
+                    </div>
+
+                    <!-- Service 02 -->
+                    <div class="bg-white rounded-lg p-5 sm:p-7 border border-slate-200/90 shadow-sm flex flex-col lg:grid lg:grid-rows-subgrid lg:row-span-4 border-t-[3px] border-t-navy-900">
+                        <div class="text-xs font-bold text-slate-500 tracking-wider mb-1.5">
+                            SERVICE 2
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-bold text-navy-950 mb-3 leading-snug lg:self-start">
+                            デジタルマーケティングの企画・実行・改善
+                        </h3>
+                        <p class="text-sm sm:text-[15px] text-slate-700 leading-[1.75] sm:leading-[1.7] pb-4">
+                            戦略に基づき、デジタル施策を企画・改善。Web広告、SEO・LLMO、Webサイト・LP改善などを組み合わせ、データに基づく効果検証と改善を繰り返し、成果の最大化を目指します。
+                        </p>
+                        <ul class="text-sm text-navy-950 font-medium space-y-2 pt-4 border-t border-slate-200 lg:self-start">
+                            <li class="flex items-start"><span class="text-navy-900 mr-2 font-bold">・</span>Web広告の戦略設計・運用改善</li>
+                            <li class="flex items-start"><span class="text-navy-900 mr-2 font-bold">・</span>SEO・LLMO戦略、検索流入改善</li>
+                            <li class="flex items-start"><span class="text-navy-900 mr-2 font-bold">・</span>コンテンツマーケティングの企画・設計</li>
+                            <li class="flex items-start"><span class="text-navy-900 mr-2 font-bold">・</span>Webサイト・LPの企画・改善</li>
+                            <li class="flex items-start"><span class="text-navy-900 mr-2 font-bold">・</span>CVR改善・コンバージョン導線設計</li>
+                            <li class="flex items-start"><span class="text-navy-900 mr-2 font-bold">・</span>アクセス解析・ファネル分析</li>
+                            <li class="flex items-start"><span class="text-navy-900 mr-2 font-bold">・</span>効果測定・KPIモニタリング・PDCA</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 04 Cases Section (Moved before Reasons) -->
+        <section id="cases" class="py-9 sm:py-14 bg-offwhite text-navy-950 border-b border-slate-200/80">
+            <div class="max-w-5xl mx-auto px-5 sm:px-8 reveal">
+                <div class="mb-6 sm:mb-8">
+                    <div class="flex items-center gap-2.5 mb-1.5">
+                        <span class="w-4 h-px bg-navy-900"></span>
+                        <span class="text-xs sm:text-sm font-semibold tracking-[0.2em] text-slate-600 uppercase">CASES & RESULTS</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-4xl font-bold text-navy-950 tracking-tight mb-2">実績・事例</h2>
+                    <p class="text-sm sm:text-[17px] text-slate-800 leading-[1.75]">
+                        これまでのマーケティング支援実績をご紹介します。
+                    </p>
+                </div>
+
+                <!-- Case Studies Story Articles -->
+                <div class="space-y-5 sm:space-y-6">
+
+                    <!-- Case 1 -->
+                    <article class="bg-white rounded-lg p-5 sm:p-7 border border-slate-200 shadow-sm">
+                        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 mb-5 border-b border-slate-200">
+                            <div class="flex-1">
+                                <div class="inline-block px-2.5 py-0.5 rounded bg-slate-100 text-xs font-bold text-slate-700 tracking-wider mb-1.5">
+                                    実績 1 ｜ 時計ブランド
+                                </div>
+                                <h3 class="text-base sm:text-2xl font-bold text-navy-950 leading-[1.55] sm:leading-snug">
+                                    <span class="wbr-keep">マーケティング戦略を</span><span class="wbr-keep">再設計し、</span><span class="wbr-keep">売上前年比150%</span>
+                                </h3>
+                            </div>
+
+                            <!-- Large Typographic Metric -->
+                            <div class="md:text-right flex-shrink-0 bg-offwhite px-4 py-2 rounded-md border border-slate-200/70">
+                                <div class="text-[11px] font-bold text-slate-500 tracking-wider mb-0.5">売上成果</div>
+                                <div class="text-base sm:text-xl font-bold text-navy-950 leading-none">
+                                    前年比 <span class="text-3xl sm:text-4xl font-bold tracking-tight text-navy-950 ml-0.5">150%</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Visual Timeline Flow (Line stops at step 4) -->
+                        <div class="space-y-0 text-sm sm:text-base text-slate-800 leading-[1.75]">
+                            <!-- Step 1 -->
+                            <div class="relative pl-10 sm:pl-11 pb-5 border-l-2 border-slate-200 ml-3">
+                                <span class="absolute -left-[13px] top-0 w-6 h-6 rounded-full bg-white border-2 border-navy-900 text-navy-950 text-xs font-bold flex items-center justify-center">1</span>
+                                <div class="text-base sm:text-lg font-bold text-navy-950 mb-1 leading-snug">
+                                    課題
+                                </div>
+                                <p>木製・軽量・デザイン性といった機能面での訴求が中心となり、競合商品との差別化が難しかった。</p>
+                            </div>
+                            <!-- Step 2 -->
+                            <div class="relative pl-10 sm:pl-11 pb-5 border-l-2 border-slate-200 ml-3">
+                                <span class="absolute -left-[13px] top-0 w-6 h-6 rounded-full bg-white border-2 border-navy-900 text-navy-950 text-xs font-bold flex items-center justify-center">2</span>
+                                <div class="text-base sm:text-lg font-bold text-navy-950 mb-1 leading-snug">
+                                    発見
+                                </div>
+                                <p>天然木ならではの木目や経年変化は、自分らしさや愛着を感じる価値になり得る。また、大切な人への贈り物としての需要にも着目。</p>
+                            </div>
+                            <!-- Step 3 -->
+                            <div class="relative pl-10 sm:pl-11 pb-5 border-l-2 border-slate-200 ml-3">
+                                <span class="absolute -left-[13px] top-0 w-6 h-6 rounded-full bg-white border-2 border-navy-900 text-navy-950 text-xs font-bold flex items-center justify-center">3</span>
+                                <div class="text-base sm:text-lg font-bold text-navy-950 mb-1 leading-snug">
+                                    施策
+                                </div>
+                                <p>「おしゃれな木の時計」という機能的な訴求から、木の経年変化とともに「自分だけの時計」「大切な人と一緒に時を刻む」という情緒的価値へブランドコンセプトを再設計。ギフト・ペアウォッチとしての利用シーンを提案し、商品単体ではなく、使用することで生まれる体験や感情を軸に訴求を展開。</p>
+                            </div>
+                            <!-- Step 4 (No vertical line below) -->
+                            <div class="relative pl-10 sm:pl-11 border-l-2 border-transparent ml-3">
+                                <span class="absolute -left-[13px] top-0 w-6 h-6 rounded-full bg-white border-2 border-navy-900 text-navy-950 text-xs font-bold flex items-center justify-center">4</span>
+                                <div class="text-base sm:text-lg font-bold text-navy-950 mb-1 leading-snug">
+                                    成果
+                                </div>
+                                <p>マーケティング戦略を再設計し、売上前年比150%を達成。</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Case 2 -->
+                    <article class="bg-white rounded-lg p-5 sm:p-7 border border-slate-200 shadow-sm">
+                        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 mb-5 border-b border-slate-200">
+                            <div class="flex-1">
+                                <div class="inline-block px-2.5 py-0.5 rounded bg-slate-100 text-xs font-bold text-slate-700 tracking-wider mb-1.5">
+                                    実績 2 ｜ IT企業
+                                </div>
+                                <h3 class="text-base sm:text-2xl font-bold text-navy-950 leading-[1.55] sm:leading-snug">
+                                    <span class="wbr-keep">Webサイトの改善により、</span><span class="wbr-keep">流入数を前年比130%に拡大</span>
+                                </h3>
+                            </div>
+
+                            <!-- Large Typographic Metric -->
+                            <div class="md:text-right flex-shrink-0 bg-offwhite px-4 py-2 rounded-md border border-slate-200/70">
+                                <div class="text-[11px] font-bold text-slate-500 tracking-wider mb-0.5">流入成果</div>
+                                <div class="text-base sm:text-xl font-bold text-navy-950 leading-none">
+                                    前年比 <span class="text-3xl sm:text-4xl font-bold tracking-tight text-navy-950 ml-0.5">130%</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Visual Timeline Flow (Line stops at step 4) -->
+                        <div class="space-y-0 text-sm sm:text-base text-slate-800 leading-[1.75]">
+                            <!-- Step 1 -->
+                            <div class="relative pl-10 sm:pl-11 pb-5 border-l-2 border-slate-200 ml-3">
+                                <span class="absolute -left-[13px] top-0 w-6 h-6 rounded-full bg-white border-2 border-navy-900 text-navy-950 text-xs font-bold flex items-center justify-center">1</span>
+                                <div class="text-base sm:text-lg font-bold text-navy-950 mb-1 leading-snug">
+                                    課題
+                                </div>
+                                <p>情報がサイト内に分散しており、ユーザーが目的のコンテンツを見つけにくい状態。</p>
+                            </div>
+                            <!-- Step 2 -->
+                            <div class="relative pl-10 sm:pl-11 pb-5 border-l-2 border-slate-200 ml-3">
+                                <span class="absolute -left-[13px] top-0 w-6 h-6 rounded-full bg-white border-2 border-navy-900 text-navy-950 text-xs font-bold flex items-center justify-center">2</span>
+                                <div class="text-base sm:text-lg font-bold text-navy-950 mb-1 leading-snug">
+                                    発見
+                                </div>
+                                <p>情報構造・カテゴリー・ユーザーの閲覧目的を整理。</p>
+                            </div>
+                            <!-- Step 3 -->
+                            <div class="relative pl-10 sm:pl-11 pb-5 border-l-2 border-slate-200 ml-3">
+                                <span class="absolute -left-[13px] top-0 w-6 h-6 rounded-full bg-white border-2 border-navy-900 text-navy-950 text-xs font-bold flex items-center justify-center">3</span>
+                                <div class="text-base sm:text-lg font-bold text-navy-950 mb-1 leading-snug">
+                                    施策
+                                </div>
+                                <p>目的別のカテゴリー新設、サイト構造と導線の再設計、セクションごとのカラー設計による視認性改善。</p>
+                            </div>
+                            <!-- Step 4 (No vertical line below) -->
+                            <div class="relative pl-10 sm:pl-11 border-l-2 border-transparent ml-3">
+                                <span class="absolute -left-[13px] top-0 w-6 h-6 rounded-full bg-white border-2 border-navy-900 text-navy-950 text-xs font-bold flex items-center justify-center">4</span>
+                                <div class="text-base sm:text-lg font-bold text-navy-950 mb-1 leading-snug">
+                                    成果
+                                </div>
+                                <p>Webサイト流入前年比130%。情報へのアクセス性と回遊性の向上に貢献。</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Case 3 -->
+                    <article class="bg-white rounded-lg p-5 sm:p-7 border border-slate-200 shadow-sm">
+                        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 mb-5 border-b border-slate-200">
+                            <div class="flex-1">
+                                <div class="inline-block px-2.5 py-0.5 rounded bg-slate-100 text-xs font-bold text-slate-700 tracking-wider mb-1.5">
+                                    実績 3 ｜ 食品メーカー
+                                </div>
+                                <h3 class="text-base sm:text-2xl font-bold text-navy-950 leading-[1.55] sm:leading-snug">
+                                    <span class="wbr-keep">Web広告の</span><span class="wbr-keep">新規設計・運用により、</span><span class="wbr-keep">目標売上160%を達成</span>
+                                </h3>
+                            </div>
+
+                            <!-- Large Typographic Metric -->
+                            <div class="md:text-right flex-shrink-0 bg-offwhite px-4 py-2 rounded-md border border-slate-200/70">
+                                <div class="text-[11px] font-bold text-slate-500 tracking-wider mb-0.5">売上達成率</div>
+                                <div class="text-base sm:text-xl font-bold text-navy-950 leading-none">
+                                    目標売上 <span class="text-3xl sm:text-4xl font-bold tracking-tight text-navy-950 ml-0.5">160%</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Visual Timeline Flow (Line stops at step 4) -->
+                        <div class="space-y-0 text-sm sm:text-base text-slate-800 leading-[1.75]">
+                            <!-- Step 1 -->
+                            <div class="relative pl-10 sm:pl-11 pb-5 border-l-2 border-slate-200 ml-3">
+                                <span class="absolute -left-[13px] top-0 w-6 h-6 rounded-full bg-white border-2 border-navy-900 text-navy-950 text-xs font-bold flex items-center justify-center">1</span>
+                                <div class="text-base sm:text-lg font-bold text-navy-950 mb-1 leading-snug">
+                                    課題
+                                </div>
+                                <p>広告運用の設計・体制が十分に整っておらず、効果的な集客の仕組みづくりが必要。</p>
+                            </div>
+                            <!-- Step 2 -->
+                            <div class="relative pl-10 sm:pl-11 pb-5 border-l-2 border-slate-200 ml-3">
+                                <span class="absolute -left-[13px] top-0 w-6 h-6 rounded-full bg-white border-2 border-navy-900 text-navy-950 text-xs font-bold flex items-center justify-center">2</span>
+                                <div class="text-base sm:text-lg font-bold text-navy-950 mb-1 leading-snug">
+                                    発見
+                                </div>
+                                <p>商材・ターゲット・検索ニーズを踏まえ、広告媒体やキーワード、訴求内容を検討。</p>
+                            </div>
+                            <!-- Step 3 -->
+                            <div class="relative pl-10 sm:pl-11 pb-5 border-l-2 border-slate-200 ml-3">
+                                <span class="absolute -left-[13px] top-0 w-6 h-6 rounded-full bg-white border-2 border-navy-900 text-navy-950 text-xs font-bold flex items-center justify-center">3</span>
+                                <div class="text-base sm:text-lg font-bold text-navy-950 mb-1 leading-snug">
+                                    施策
+                                </div>
+                                <p>Google・Yahoo広告の新規設計、配信開始、流入・CV・CPAなどを基にした継続改善。</p>
+                            </div>
+                            <!-- Step 4 (No vertical line below) -->
+                            <div class="relative pl-10 sm:pl-11 border-l-2 border-transparent ml-3">
+                                <span class="absolute -left-[13px] top-0 w-6 h-6 rounded-full bg-white border-2 border-navy-900 text-navy-950 text-xs font-bold flex items-center justify-center">4</span>
+                                <div class="text-base sm:text-lg font-bold text-navy-950 mb-1 leading-snug">
+                                    成果
+                                </div>
+                                <p>1,000万円規模の広告予算を運用し、目標売上160%を達成。</p>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 05 Reasons Section (Moved after Cases) -->
+        <section id="reasons" class="py-9 sm:py-14 bg-softwhite border-b border-slate-200/80">
+            <div class="max-w-4xl mx-auto px-5 sm:px-8 reveal">
+                <div class="mb-6 sm:mb-8">
+                    <div class="flex items-center gap-2.5 mb-1.5">
+                        <span class="w-4 h-px bg-navy-900"></span>
+                        <span class="text-xs sm:text-sm font-semibold tracking-[0.2em] text-slate-600 uppercase">WHY CHOOSE US</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-4xl font-bold text-navy-950 tracking-tight">選ばれる理由</h2>
+                </div>
+
+                <div class="space-y-3 sm:space-y-3.5">
+                    <!-- Reason 01 -->
+                    <div class="bg-white rounded-lg p-5 sm:p-6 border border-slate-200/90 shadow-sm flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-6 transition-colors hover:border-slate-300">
+                        <div class="flex items-center gap-2.5 sm:block sm:w-16 flex-shrink-0 pt-0.5">
+                            <span class="text-xs font-bold text-slate-400 tracking-widest uppercase block">REASON</span>
+                            <span class="text-xl sm:text-2xl font-bold text-navy-900 tracking-tight leading-none">1</span>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-base sm:text-xl font-bold text-navy-950 mb-1.5 leading-[1.55]"><span class="wbr-keep">顧客・市場・競合を分析し、</span><span class="wbr-keep">課題の本質を捉える</span></h3>
+                            <p class="text-sm sm:text-base text-slate-700 leading-[1.75]">市場環境や競合動向、顧客のニーズ・購買行動、自社の強みを多角的に分析。表面的な問題だけでなく、顧客が求める価値や、集客・売上につながらない根本的な原因を明らかにします。</p>
+                        </div>
+                    </div>
+
+                    <!-- Reason 02 -->
+                    <div class="bg-white rounded-lg p-5 sm:p-6 border border-slate-200/90 shadow-sm flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-6 transition-colors hover:border-slate-300">
+                        <div class="flex items-center gap-2.5 sm:block sm:w-16 flex-shrink-0 pt-0.5">
+                            <span class="text-xs font-bold text-slate-400 tracking-widest uppercase block">REASON</span>
+                            <span class="text-xl sm:text-2xl font-bold text-navy-900 tracking-tight leading-none">2</span>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-base sm:text-xl font-bold text-navy-950 mb-1.5 leading-[1.55]"><span class="wbr-keep">自社の強みを、</span><span class="wbr-keep">顧客に選ばれる価値へ変える</span></h3>
+                            <p class="text-sm sm:text-base text-slate-700 leading-[1.75]">分析をもとに、ターゲットやポジショニング、提供価値を明確化。自社ならではの強みを活かし、競合との差別化と顧客に選ばれる理由を明確にしたマーケティング戦略を設計します。</p>
+                        </div>
+                    </div>
+
+                    <!-- Reason 03 -->
+                    <div class="bg-white rounded-lg p-5 sm:p-6 border border-slate-200/90 shadow-sm flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-6 transition-colors hover:border-slate-300">
+                        <div class="flex items-center gap-2.5 sm:block sm:w-16 flex-shrink-0 pt-0.5">
+                            <span class="text-xs font-bold text-slate-400 tracking-widest uppercase block">REASON</span>
+                            <span class="text-xl sm:text-2xl font-bold text-navy-900 tracking-tight leading-none">3</span>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-base sm:text-xl font-bold text-navy-950 mb-1.5 leading-[1.55]"><span class="wbr-keep">戦略を</span><span class="wbr-keep">デジタルマーケティングの実行につなげる</span></h3>
+                            <p class="text-sm sm:text-base text-slate-700 leading-[1.75]">設計した戦略を机上の計画で終わらせず、SEO・LLMO、Web広告、Webサイト・LP改善など、目的やターゲットに応じた施策に落とし込みます。戦略と施策を一貫させ、具体的な実行を推進します。</p>
+                        </div>
+                    </div>
+
+                    <!-- Reason 04 -->
+                    <div class="bg-white rounded-lg p-5 sm:p-6 border border-slate-200/90 shadow-sm flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-6 transition-colors hover:border-slate-300">
+                        <div class="flex items-center gap-2.5 sm:block sm:w-16 flex-shrink-0 pt-0.5">
+                            <span class="text-xs font-bold text-slate-400 tracking-widest uppercase block">REASON</span>
+                            <span class="text-xl sm:text-2xl font-bold text-navy-900 tracking-tight leading-none">4</span>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="text-base sm:text-xl font-bold text-navy-950 mb-1.5 leading-[1.55]"><span class="wbr-keep">データに基づく検証と改善で、</span><span class="wbr-keep">成果を高める</span></h3>
+                            <p class="text-sm sm:text-base text-slate-700 leading-[1.75]">施策の実施結果をデータに基づいて分析・検証し、継続的な改善を推進。数値の変化だけでなく、その背景にある顧客の行動や反応も捉えながら、必要に応じて戦略や施策を見直し、集客・問い合わせ・売上の向上につなげます。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Philosophy / Vision Section (Placed directly before Profile) -->
+        <section id="philosophy" class="py-9 sm:py-14 bg-offwhite border-b border-slate-200/80">
+            <div class="max-w-4xl mx-auto px-5 sm:px-8 reveal">
+                <div class="mb-6 sm:mb-8">
+                    <div class="flex items-center gap-2.5 mb-1.5">
+                        <span class="w-4 h-px bg-navy-900"></span>
+                        <span class="text-xs sm:text-sm font-semibold tracking-[0.2em] text-slate-600 uppercase">PHILOSOPHY</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-4xl font-bold text-navy-950 tracking-tight">マーケティングに対する想い</h2>
+                </div>
+
+                <div class="bg-white rounded-lg p-6 sm:p-9 border border-slate-200 shadow-sm space-y-7 sm:space-y-8">
+                    <!-- Origin Story -->
+                    <div>
+                        <h3 class="text-lg sm:text-2xl font-bold text-navy-950 mb-4 pb-3 border-b border-slate-200/90 leading-[1.55]">
+                            <span class="wbr-keep">良いものを、</span><span class="wbr-keep">良いだけで終わらせない。</span>
+                        </h3>
+                        <p class="text-sm sm:text-base text-slate-800 leading-[1.75]">
+                            世の中には、優れた商品やサービスでありながら、その価値が十分に知られず、顧客に届かないものが数多くあります。<br class="hidden sm:inline">私がマーケティングを仕事にした原点には、地元で美味しいジャムを作っていた農家さんの存在があります。商品には確かな魅力がありながら、認知や販売の手段を確立できず、最終的には事業を続けられなくなってしまいました。もう作れないと悲しそうに話す姿を見て、私自身も悲しい気持ちになったことを今でも覚えています。<br class="hidden sm:inline">どれだけ良いものをつくっても、その価値が伝わり、顧客に選ばれる仕組みがなければ、事業として存続することは難しい。この現実を目の当たりにしたことがマーケティングを仕事にする原点となっています。
+                        </p>
+                    </div>
+
+                    <!-- Vision / What I want to achieve (Unified design matching "良いものを、良いだけで終わらせない。") -->
+                    <div>
+                        <h3 class="text-lg sm:text-2xl font-bold text-navy-950 mb-4 pb-3 border-b border-slate-200/90 leading-[1.55]">
+                            私が実現したいこと
+                        </h3>
+                        <p class="text-sm sm:text-base font-bold text-navy-950 leading-[1.75] mb-2.5">
+                            <span class="wbr-keep">良いものが、</span><span class="wbr-keep">顧客に選ばれ、</span><span class="wbr-keep">事業として持続的に成長できる</span><span class="wbr-keep">仕組みをつくる。</span>
+                        </p>
+                        <p class="text-sm sm:text-base text-slate-800 leading-[1.75]">
+                            顧客の課題を本質的に解決し、人々の暮らしや社会を豊かにする。そうした価値ある商品やサービスを必要とする人に届け、選ばれ続ける存在にする。その結果として、提供する企業や事業も持続的に成長していく。<br class="hidden sm:inline">そんな、企業・顧客のそれぞれに価値が生まれるマーケティングを実現していきたいと考えています。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 06 Strategist Profile Section -->
+        <section id="profile" class="py-9 sm:py-14 bg-softwhite border-b border-slate-200/80">
+            <div class="max-w-5xl mx-auto px-5 sm:px-8 reveal">
+                <div class="mb-6 sm:mb-8">
+                    <div class="flex items-center gap-2.5 mb-1.5">
+                        <span class="w-4 h-px bg-navy-900"></span>
+                        <span class="text-xs sm:text-sm font-semibold tracking-[0.2em] text-slate-600 uppercase">PROFILE</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-4xl font-bold text-navy-950 tracking-tight">プロフィール</h2>
+                </div>
+
+                <div class="bg-white rounded-lg p-5 sm:p-8 border border-slate-200 shadow-sm">
+                    <div class="flex flex-col md:flex-row items-center md:items-start gap-6 sm:gap-9">
+                        <!-- Portrait (Centered on mobile) -->
+                        <div class="flex-shrink-0 flex flex-col items-center md:items-start w-full md:w-auto">
+                            <img src="https://lh3.googleusercontent.com/d/1cQlG57TkgTccCCZMljLK-LoLjq6URPSG" alt="相場 慎太郎" class="w-32 h-32 sm:w-36 sm:h-36 rounded-lg object-cover border border-slate-200 grayscale-[15%] max-w-full" onerror="this.onerror=null; this.src='https://placehold.co/300x300/f1f5f9/1e293b?text=Shintaro+Aiba';">
+                        </div>
+
+                        <!-- Bio & Credentials -->
+                        <div class="flex-1 w-full">
+                            <div class="text-center md:text-left">
+                                <h3 class="text-xl sm:text-3xl font-bold text-navy-950 tracking-tight mb-3 sm:mb-4">
+                                    相場 慎太郎 <span class="block sm:inline text-xs sm:text-base text-slate-600 font-medium mt-1 sm:mt-0 sm:ml-1">（Shintaro Aiba）</span>
+                                </h3>
+                            </div>
+
+                            <div class="text-sm sm:text-[15.5px] text-slate-800 leading-[1.75] space-y-2.5 font-normal mb-5 max-w-3xl">
+                                <p>
+                                    国立大学卒業後、農林水産省執行機関、IT企業や事業会社などを経て、マーケティング責任者を経験し、マーケティング戦略やデジタル施策の実務に従事。
+                                </p>
+                                <p>
+                                    マーケティング戦略立案、市場・競合分析、デジタルマーケティングの企画・実行・改善（SEO、広告、Webサイト・LP改善、ウェビナー）を経験してきました。IT・製造・ヘルスケア・SaaSなど、異なる市場や事業特性に応じたマーケティング戦略を設計・支援しています。
+                                </p>
+                            </div>
+
+                            <!-- Metadata Grid: Qualifications, Specialties -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-slate-200/80">
+                                <div>
+                                    <p class="text-xs sm:text-sm font-bold text-navy-950 tracking-wider mb-1.5">保有資格</p>
+                                    <ul class="space-y-1 text-sm text-slate-800">
+                                        <li>・Trailhead Ranger（Salesforce）</li>
+                                        <li>・GAIQ（Googleアナリティクス認定資格）</li>
+                                    </ul>
+                                </div>
+
+                                <div>
+                                    <p class="text-xs sm:text-sm font-bold text-navy-950 tracking-wider mb-1.5">得意領域</p>
+                                    <div class="flex flex-wrap gap-1.5">
+                                        <span class="px-2.5 py-1 bg-slate-100 text-navy-950 rounded text-xs sm:text-sm font-medium border border-slate-200/80">戦略設計</span>
+                                        <span class="px-2.5 py-1 bg-slate-100 text-navy-950 rounded text-xs sm:text-sm font-medium border border-slate-200/80">市場・競合分析</span>
+                                        <span class="px-2.5 py-1 bg-slate-100 text-navy-950 rounded text-xs sm:text-sm font-medium border border-slate-200/80">デジタルマーケティングの企画・改善</span>
+                                        <span class="px-2.5 py-1 bg-slate-100 text-navy-950 rounded text-xs sm:text-sm font-medium border border-slate-200/80">ポジショニング設計</span>
+                                        <span class="px-2.5 py-1 bg-slate-100 text-navy-950 rounded text-xs sm:text-sm font-medium border border-slate-200/80">顧客理解</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Refined Social Links -->
+                            <div class="mt-4 pt-4 border-t border-slate-200/80">
+                                <p class="text-xs font-bold text-navy-950 tracking-wider mb-2">SNS・発信メディア</p>
+                                <div class="flex flex-wrap items-center gap-2.5">
+                                    <a href="https://note.com/aiba_ist" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-between sm:justify-start gap-2 px-3.5 py-2.5 sm:py-2 rounded-md bg-white border border-slate-300 hover:border-navy-900 hover:bg-slate-50 text-xs sm:text-sm text-navy-950 transition-colors">
+                                        <span class="flex items-center gap-2 min-w-0">
+                                            <span class="font-bold tracking-tight flex-shrink-0">note</span>
+                                            <span class="text-slate-300 flex-shrink-0">|</span>
+                                            <span class="text-slate-700 text-xs truncate">マーケティングの考察をnoteで発信中</span>
+                                        </span>
+                                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400 flex-shrink-0"></i>
+                                    </a>
+                                    <a href="https://x.com/aiba_ist" target="_blank" rel="noopener noreferrer" aria-label="X" title="X" class="w-9 h-9 inline-flex items-center justify-center rounded-md bg-white border border-slate-300 hover:border-navy-900 hover:bg-slate-50 text-navy-950 transition-colors">
+                                        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                                        </svg>
+                                    </a>
+                                    <a href="https://www.instagram.com/aiba_ists/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram" class="w-9 h-9 inline-flex items-center justify-center rounded-md bg-white border border-slate-300 hover:border-navy-900 hover:bg-slate-50 text-navy-950 transition-colors">
+                                        <i class="fa-brands fa-instagram text-base"></i>
+                                    </a>
+                                    <a href="https://www.facebook.com/profile.php?id=61584088257185&locale=ja_JP" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook" class="w-9 h-9 inline-flex items-center justify-center rounded-md bg-white border border-slate-300 hover:border-navy-900 hover:bg-slate-50 text-navy-950 transition-colors">
+                                        <i class="fa-brands fa-facebook-f text-sm"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 07 FAQ Section -->
+        <section id="faq" class="py-9 sm:py-14 bg-softwhite border-b border-slate-200/80">
+            <div class="max-w-4xl mx-auto px-5 sm:px-8 reveal">
+                <div class="mb-6 sm:mb-8">
+                    <div class="flex items-center gap-2.5 mb-1.5">
+                        <span class="w-4 h-px bg-navy-900"></span>
+                        <span class="text-xs sm:text-sm font-semibold tracking-[0.2em] text-slate-600 uppercase">FAQ</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-4xl font-bold text-navy-950 tracking-tight">よくあるご質問</h2>
+                </div>
+
+                <div class="divide-y divide-slate-300 border-t border-b border-slate-300">
+                    <!-- Q1 -->
+                    <div class="py-3.5 sm:py-4">
+                        <h3 class="text-[15px] sm:text-lg font-bold text-navy-950 mb-1.5 leading-snug">
+                            Q. 相談内容がまだ明確になっていなくても大丈夫ですか？
+                        </h3>
+                        <p class="text-sm sm:text-base text-slate-800 leading-[1.75]">
+                            はい。課題や方向性が整理できていない段階からご相談いただけます。ヒアリングを通じて現状を整理し、必要な支援内容をご提案します。
+                        </p>
+                    </div>
+
+                    <!-- Q2 -->
+                    <div class="py-3.5 sm:py-4">
+                        <h3 class="text-[15px] sm:text-lg font-bold text-navy-950 mb-1.5 leading-snug">
+                            Q. 戦略設計だけを依頼することはできますか？
+                        </h3>
+                        <p class="text-sm sm:text-base text-slate-800 leading-[1.75]">
+                            はい。マーケティング戦略、顧客分析、市場・競合分析など、戦略部分のみのご依頼も可能です。
+                        </p>
+                    </div>
+
+                    <!-- Q3 -->
+                    <div class="py-3.5 sm:py-4">
+                        <h3 class="text-[15px] sm:text-lg font-bold text-navy-950 mb-1.5 leading-snug">
+                            Q. 施策の実行まで依頼できますか？
+                        </h3>
+                        <p class="text-sm sm:text-base text-slate-800 leading-[1.75]">
+                            はい。戦略設計に加えて、SEO・LLMO、広告、Webサイト・LP改善など、課題やご要望に応じた施策支援も可能です。
+                        </p>
+                    </div>
+
+                    <!-- Q4 -->
+                    <div class="py-3.5 sm:py-4">
+                        <h3 class="text-[15px] sm:text-lg font-bold text-navy-950 mb-1.5 leading-snug">
+                            Q. どのような企業・業種に対応していますか？
+                        </h3>
+                        <p class="text-sm sm:text-base text-slate-800 leading-[1.75]">
+                            IT、メーカー、ヘルスケアなどを中心に、業種を問わず事業やマーケティングの課題に応じて支援しています。
+                        </p>
+                    </div>
+
+                    <!-- Q5 -->
+                    <div class="py-3.5 sm:py-4">
+                        <h3 class="text-[15px] sm:text-lg font-bold text-navy-950 mb-1.5 leading-snug">
+                            Q. 費用はどのくらいですか？
+                        </h3>
+                        <p class="text-sm sm:text-base text-slate-800 leading-[1.75]">
+                            ご依頼内容、支援範囲、期間によって異なります。ヒアリング後に内容と費用をご提案します。ご相談時点で依頼内容が決まっていなくても問題ありません。
+                        </p>
+                    </div>
+
+                    <!-- Q6 -->
+                    <div class="py-3.5 sm:py-4">
+                        <h3 class="text-[15px] sm:text-lg font-bold text-navy-950 mb-1.5 leading-snug">
+                            Q. 単発の相談やスポット支援も可能ですか？
+                        </h3>
+                        <p class="text-sm sm:text-base text-slate-800 leading-[1.75]">
+                            課題整理や戦略策定などのスポット支援から、継続的なマーケティング伴走支援まで、内容に応じて対応しています。
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 08 Contact Section (Distinct yet Dignified CTA) -->
+        <section id="contact" class="bg-offwhite text-navy-950 py-9 sm:py-14">
+            <div class="max-w-4xl mx-auto px-5 sm:px-8 reveal">
+                <div class="bg-navy-900 text-white rounded-xl p-6 sm:p-9 text-center shadow-lg">
+                    <span class="block text-xs sm:text-sm font-semibold tracking-[0.2em] text-slate-300 uppercase mb-2">CONTACT</span>
+                    <h2 class="text-xl sm:text-4xl font-bold text-white mb-3 tracking-tight">無料相談・お問い合わせ</h2>
+                    <p class="text-sm sm:text-base text-slate-200 max-w-2xl mx-auto mb-6 leading-[1.75] font-normal">
+                        マーケティング戦略や施策改善に関するご質問など、<br>まずはお気軽にご連絡ください。
+                    </p>
+
+                    <div class="max-w-lg mx-auto pt-5 border-t border-slate-700/80">
+                        <h3 class="text-base sm:text-lg font-bold text-white mb-1">メールでのお問い合わせ</h3>
+                        <p class="text-xs sm:text-sm text-slate-300 mb-4">通常、1〜2営業日以内にご返信いたします。</p>
+                        
+                        <a href="mailto:shintaro.aiba.3@gmail.com" class="inline-flex items-center justify-center px-6 sm:px-8 py-3.5 rounded-md text-sm sm:text-base font-semibold text-navy-950 bg-white hover:bg-slate-100 shadow-sm transition-colors w-full sm:w-auto break-all">
+                            <i class="fa-regular fa-envelope mr-2.5 text-slate-700 flex-shrink-0"></i>shintaro.aiba.3@gmail.com
+                        </a>
+
+                        <div class="mt-5 flex flex-col sm:flex-row flex-wrap justify-center items-center gap-2 sm:gap-6 text-xs sm:text-sm text-slate-300">
+                            <span>・オンライン打ち合わせ可能</span>
+                            <span>・事前のご質問歓迎</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Floating Quick Inquiry Button (Hidden on Mobile, Visible on Desktop) -->
+    <div id="floatingCta" class="hidden sm:block fixed bottom-7 right-7 z-30 transition-all duration-300">
+        <button onclick="openModal()" class="inline-flex items-center gap-2 px-5 py-3.5 rounded-full text-sm font-semibold text-white bg-navy-900 hover:bg-slate-800 border border-slate-700/70 shadow-lg hover:shadow-xl transition-all" aria-label="無料相談・お問い合わせ">
+            <i class="fa-regular fa-envelope text-sm text-slate-200"></i>
+            <span>無料相談・お問い合わせ</span>
+        </button>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-offwhite text-slate-700 py-8 sm:py-10 border-t border-slate-200">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col md:flex-row items-center justify-between gap-5">
+            <div class="text-center md:text-left">
+                <a href="#" class="font-bold text-base sm:text-lg text-navy-950 tracking-tight">
+                    Shintaro Aiba
+                </a>
+            </div>
+
+            <nav class="flex flex-wrap justify-center gap-6 sm:gap-7 text-xs sm:text-sm font-medium text-slate-700">
+                <a href="#problems" class="hover:text-navy-950 transition-colors">課題と解決策</a>
+                <a href="#services" class="hover:text-navy-950 transition-colors">サービス内容</a>
+                <a href="#cases" class="hover:text-navy-950 transition-colors">実績・事例</a>
+                <a href="#reasons" class="hover:text-navy-950 transition-colors">選ばれる理由</a>
+                <a href="#profile" class="hover:text-navy-950 transition-colors">プロフィール</a>
+                <a href="#faq" class="hover:text-navy-950 transition-colors">FAQ</a>
+                <a href="#contact" class="hover:text-navy-950 transition-colors">お問い合わせ</a>
+            </nav>
+
+            <div class="text-xs text-slate-500 text-center md:text-right">
+                &copy; Shintaro Aiba. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Contact Modal -->
+    <div id="contactModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-navy-950/60 backdrop-blur-sm transition-opacity">
+        <div class="bg-softwhite border border-slate-200 rounded-xl p-7 sm:p-10 max-w-md w-full relative shadow-2xl text-navy-950">
+            <button onclick="closeModal()" class="absolute top-5 right-5 text-slate-500 hover:text-navy-950 p-1.5 transition-colors" aria-label="Close modal">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div class="mb-6">
+                <span class="block text-xs font-semibold tracking-[0.2em] text-slate-500 uppercase mb-1">CONTACT</span>
+                <h3 class="text-xl font-bold text-navy-950">無料相談・お問い合わせ</h3>
+                <p class="text-sm text-slate-700 mt-2 leading-relaxed">以下のアドレス宛、または直接メールをお送りください。</p>
+            </div>
+            
+            <div class="bg-offwhite p-4 rounded-md border border-slate-200 mb-6">
+                <p class="text-xs text-slate-600 mb-1">連絡先メールアドレス</p>
+                <a href="mailto:shintaro.aiba.3@gmail.com" class="text-navy-950 font-bold text-base hover:underline break-all">
+                    shintaro.aiba.3@gmail.com
+                </a>
+            </div>
+
+            <div class="space-y-2.5">
+                <a href="mailto:shintaro.aiba.3@gmail.com" class="block w-full py-3.5 rounded-md text-sm font-semibold text-white bg-navy-900 hover:bg-slate-800 text-center transition-colors">
+                    メールアプリを起動して送信する
+                </a>
+                <button onclick="closeModal()" class="block w-full py-3 rounded-md text-sm font-medium text-slate-700 bg-softwhite hover:bg-slate-100 text-center border border-slate-300 transition-colors">
+                    閉じる
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        function scrollToTopSmooth(e) {
+            if (e) e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function handleHeaderTap(e) {
+            // スマートフォン・タブレット幅（1024px未満）でヘッダーバー自体をタップした際に一番上へ戻る
+            if (window.innerWidth >= 1024) return;
+            // ボタン・リンク・開閉メニュー内のタップは除外
+            if (e.target.closest('button, a, #mobileMenu')) return;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const icon = document.getElementById('menuIcon');
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            } else {
+                menu.classList.add('hidden');
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            }
+        }
+
+        function openModal() {
+            const modal = document.getElementById('contactModal');
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('contactModal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        // Close modal on backdrop click
+        window.addEventListener('click', function(e) {
+            const modal = document.getElementById('contactModal');
+            if (e.target === modal) {
+                closeModal();
+            }
+
+            // Close mobile menu when clicking outside of the menu and toggle button
+            const menu = document.getElementById('mobileMenu');
+            const menuBtn = document.getElementById('mobileMenuBtn');
+            if (menu && !menu.classList.contains('hidden')) {
+                if (!menu.contains(e.target) && !menuBtn.contains(e.target)) {
+                    toggleMobileMenu();
+                }
+            }
+        });
+
+        // Subtle scroll reveal observer
+        document.addEventListener('DOMContentLoaded', () => {
+            document.body.classList.add('tw-ready');
+
+            // Ensure favicon updates reliably without triggering cross-origin Canvas security errors
+            const faviconUrl = 'https://lh3.googleusercontent.com/d/1cQlG57TkgTccCCZMljLK-LoLjq6URPSG?v=' + Date.now();
+            const iconLinks = document.querySelectorAll('link[rel="icon"], link[rel="shortcut icon"], link[rel="apple-touch-icon"]');
+            iconLinks.forEach(link => {
+                link.href = faviconUrl;
+            });
+
+            const reveals = document.querySelectorAll('.reveal');
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.remove('is-hidden');
+                            entry.target.classList.add('active');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.05 });
+                reveals.forEach(el => {
+                    const rect = el.getBoundingClientRect();
+                    if (rect.top > window.innerHeight) {
+                        el.classList.add('is-hidden');
+                    }
+                    observer.observe(el);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
