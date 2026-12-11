@@ -74,19 +74,13 @@
                 display: inline-block;
             }
         }
-        /* Smooth scroll reveal */
-        .reveal {
-            opacity: 1;
-            transform: translateY(0);
-            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .reveal.is-hidden {
-            opacity: 0;
-            transform: translateY(16px);
-        }
+        /* スクロール時の遅延表示・薄いフィルター状態を無効化し、常に即座にクリアに表示 */
+        .reveal,
+        .reveal.is-hidden,
         .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
+            opacity: 1 !important;
+            transform: none !important;
+            transition: none !important;
         }
     </style>
     <noscript>
@@ -938,25 +932,11 @@
                 link.href = faviconUrl;
             });
 
-            const reveals = document.querySelectorAll('.reveal');
-            if ('IntersectionObserver' in window) {
-                const observer = new IntersectionObserver((entries) => {
-                    entries.forEach(entry => {
-                        if (entry.isIntersecting) {
-                            entry.target.classList.remove('is-hidden');
-                            entry.target.classList.add('active');
-                            observer.unobserve(entry.target);
-                        }
-                    });
-                }, { threshold: 0.05 });
-                reveals.forEach(el => {
-                    const rect = el.getBoundingClientRect();
-                    if (rect.top > window.innerHeight) {
-                        el.classList.add('is-hidden');
-                    }
-                    observer.observe(el);
-                });
-            }
+            // スクロール時の遅延フェードインを無効化し、すべてのセクションを最初から即座に表示
+            document.querySelectorAll('.reveal').forEach(el => {
+                el.classList.remove('is-hidden');
+                el.classList.add('active');
+            });
         });
     </script>
 </body>
