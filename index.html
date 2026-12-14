@@ -10,8 +10,9 @@
     <meta property="og:description" content="顧客・市場・競合の分析をもとに、顧客に選ばれるマーケティング戦略を設計。デジタルマーケティングの実行・改善まで一貫して支援します。">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://shintaro-aiba.github.io/">
+    <meta property="og:image" content="https://lh3.googleusercontent.com/d/1d01NnjWkwIEiRSXCnX-bwQDCep2LrwlS">
     <link rel="canonical" href="https://shintaro-aiba.github.io/">
-    <!-- Google検索のサイト名・タイトルリンク最適化用 構造化データ -->
+    <!-- Google検索のサイト名・タイトルリンク・ファビコン最適化用 構造化データ -->
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -20,21 +21,25 @@
           "@type": "WebSite",
           "name": "相場慎太郎｜フリーランス｜マーケティング戦略・デジタルマーケティング",
           "alternateName": ["相場慎太郎", "Shintaro Aiba"],
-          "url": "https://shintaro-aiba.github.io/"
+          "url": "https://shintaro-aiba.github.io/",
+          "image": "https://lh3.googleusercontent.com/d/1d01NnjWkwIEiRSXCnX-bwQDCep2LrwlS"
         },
         {
           "@type": "WebPage",
           "name": "相場慎太郎｜フリーランス｜マーケティング戦略・デジタルマーケティング",
           "url": "https://shintaro-aiba.github.io/",
+          "primaryImageOfPage": "https://lh3.googleusercontent.com/d/1d01NnjWkwIEiRSXCnX-bwQDCep2LrwlS",
           "description": "顧客・市場・競合の分析をもとに、顧客に選ばれるマーケティング戦略を設計。デジタルマーケティングの実行・改善まで一貫して支援します。"
         }
       ]
     }
     </script>
-    <!-- Favicon (PNG / SVG / Apple Touch Icon with cache-busting & dynamic fallback) -->
-    <link id="dynamicFavicon" rel="icon" type="image/png" sizes="64x64" href="https://lh3.googleusercontent.com/d/1cQlG57TkgTccCCZMljLK-LoLjq6URPSG?v=2">
-    <link rel="shortcut icon" type="image/png" href="https://lh3.googleusercontent.com/d/1cQlG57TkgTccCCZMljLK-LoLjq6URPSG?v=2">
-    <link rel="apple-touch-icon" sizes="180x180" href="https://lh3.googleusercontent.com/d/1cQlG57TkgTccCCZMljLK-LoLjq6URPSG?v=2">
+    <!-- Favicon (Google検索推奨の48x48/96x96/192x192の倍数サイズおよび標準アイコン指定) -->
+    <link rel="icon" type="image/png" sizes="48x48" href="https://lh3.googleusercontent.com/d/1d01NnjWkwIEiRSXCnX-bwQDCep2LrwlS">
+    <link rel="icon" type="image/png" sizes="96x96" href="https://lh3.googleusercontent.com/d/1d01NnjWkwIEiRSXCnX-bwQDCep2LrwlS">
+    <link rel="icon" type="image/png" sizes="192x192" href="https://lh3.googleusercontent.com/d/1d01NnjWkwIEiRSXCnX-bwQDCep2LrwlS">
+    <link rel="shortcut icon" href="https://lh3.googleusercontent.com/d/1d01NnjWkwIEiRSXCnX-bwQDCep2LrwlS">
+    <link rel="apple-touch-icon" sizes="180x180" href="https://lh3.googleusercontent.com/d/1d01NnjWkwIEiRSXCnX-bwQDCep2LrwlS">
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts -->
@@ -951,13 +956,6 @@
         // Subtle scroll reveal observer
         document.addEventListener('DOMContentLoaded', () => {
             document.body.classList.add('tw-ready');
-
-            // Ensure favicon updates reliably without triggering cross-origin Canvas security errors
-            const faviconUrl = 'https://lh3.googleusercontent.com/d/1cQlG57TkgTccCCZMljLK-LoLjq6URPSG?v=' + Date.now();
-            const iconLinks = document.querySelectorAll('link[rel="icon"], link[rel="shortcut icon"], link[rel="apple-touch-icon"]');
-            iconLinks.forEach(link => {
-                link.href = faviconUrl;
-            });
 
             // スクロール時の遅延フェードインを無効化し、すべてのセクションを最初から即座に表示
             document.querySelectorAll('.reveal').forEach(el => {
